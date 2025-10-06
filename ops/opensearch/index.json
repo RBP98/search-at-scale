@@ -1,0 +1,42 @@
+{
+"settings": {
+"index": {
+"number_of_shards": 1,
+"number_of_replicas": 0,
+"analysis": {
+"filter": {
+"synonym_filter": {
+"type": "synonym",
+"lenient": true,
+"synonyms": [
+"tv, television, smart tv",
+"notebook, laptop",
+"cellphone, smartphone, mobile",
+"headphone, headphones, headset"
+]
+}
+},
+"analyzer": {
+"product_analyzer": {
+"tokenizer": "standard",
+"filter": ["lowercase", "asciifolding", "synonym_filter"]
+}
+}
+}
+}
+},
+"mappings": {
+"properties": {
+"id": { "type": "keyword" },
+"title": { "type": "text", "analyzer": "product_analyzer" },
+"brand": { "type": "text", "analyzer": "product_analyzer" },
+"category": { "type": "keyword" },
+"description": { "type": "text", "analyzer": "product_analyzer" },
+"price": { "type": "float" },
+"rating": { "type": "float" },
+"popularity":{ "type": "integer" },
+"updated_at":{ "type": "date" },
+"attributes":{ "type": "object", "enabled": true }
+}
+}
+}
